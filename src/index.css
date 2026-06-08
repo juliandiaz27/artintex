@@ -1,0 +1,33 @@
+/* Importar estilos de impresión primero */
+@import './styles/print.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ocultar flechas (spin buttons) de inputs type="number" */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  @apply antialiased text-slate-900 font-sans;
+}
+
+@layer components {
+  .btn-store-outline {
+    @apply inline-block px-6 py-2.5 text-xs font-semibold uppercase tracking-wide border-2 border-at-accent text-at-accent bg-transparent hover:bg-at-accent hover:text-white transition-colors;
+  }
+}

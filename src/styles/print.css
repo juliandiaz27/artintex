@@ -1,0 +1,160 @@
+/* Estilos específicos para impresión */
+@media print {
+  @page {
+    size: A4;
+    margin: 0.5cm;
+    margin-bottom: 1.7cm; /* Espacio para el pie fijo "Total" en cada hoja (evita que se recorte) */
+  }
+
+  /* ESTRATEGIA: Ocultar TODO excepto el paper temporal */
+  body > *:not(#print-paper-temp) {
+    display: none !important;
+  }
+
+  /* Papel: mismo aspecto que en pantalla, sin achicar ni recortar el encabezado ni la R */
+  #print-paper-temp {
+    display: block !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0.5cm !important;
+    background: white !important;
+    box-shadow: none !important;
+    page-break-after: auto !important;
+  }
+
+  /* Ocultar toolbar y elementos no deseados */
+  .toolbar,
+  .print\\:hidden {
+    display: none !important;
+  }
+
+  /* Ocultar scrollbars */
+  * {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  html, body {
+    overflow: hidden !important;
+    height: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* Evitar saltos de página en elementos importantes */
+  .doc-head {
+    page-break-inside: avoid;
+  }
+
+  /* Observaciones: pegada al total, no sola en una hoja */
+  #print-paper-temp .foot {
+    page-break-before: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Paginación automática: una sola tabla, el navegador corta por hoja según espacio */
+  #print-paper-temp .doc-items {
+    margin-bottom: 0 !important;
+  }
+
+  #print-paper-temp .remito-table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    font-size: 0.875rem !important;
+    page-break-inside: auto;
+  }
+
+  /* Cada fila no se parte a la mitad; el navegador hace salto de página entre filas */
+  #print-paper-temp .remito-row,
+  #print-paper-temp .remito-table tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  /* Total justo después de la tabla; no dejar el total solo en hoja nueva */
+  #print-paper-temp .remito-total {
+    margin-top: 0.2cm;
+    font-size: 10px;
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  /* Encabezado de tabla repetido en cada hoja impresa */
+  #print-paper-temp .remito-table thead {
+    display: table-header-group;
+  }
+
+  /* Total repetido al pie de CADA hoja (no pisa productos; el navegador reserva espacio) */
+  #print-paper-temp .remito-table tfoot {
+    display: table-footer-group;
+  }
+
+  #print-paper-temp .remito-tfoot-row {
+    page-break-inside: avoid;
+  }
+
+  #print-paper-temp .remito-table tfoot td {
+    padding: 6px 8px !important;
+    font-size: 0.875rem !important;
+  }
+
+  /* Ocultar el total que va en el flujo (usamos pie fijo en cada hoja) */
+  #print-paper-temp .remito-total {
+    display: none !important;
+  }
+
+  /* Pie fijo: Total al final de CADA hoja (position:fixed se repite en impresión). Sin recorte. */
+  #print-paper-temp .remito-print-footer-fixed {
+    display: block !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    min-height: 1cm !important;
+    padding: 0.35cm 0.5cm !important;
+    line-height: 1.4 !important;
+    background: white !important;
+    border: none !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  /* Un poco más de aire entre filas */
+  #print-paper-temp .remito-table td,
+  #print-paper-temp .remito-table th {
+    white-space: nowrap;
+    padding: 5px 6px !important;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  /* Asegurar que los colores y fondos se impriman */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Estilos para vista previa (no impresión) */
+@media screen {
+  .paper {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+}
